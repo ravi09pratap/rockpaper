@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        width: 350px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .choices {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px 0;
+    }
+
+    .choice {
+        font-size: 40px;
+        cursor: pointer;
+        padding: 15px;
+        border-radius: 15px;
+        transition: 0.3s;
+    }
+
+    .choice:hover {
+        background: rgba(255,255,255,0.2);
+        transform: scale(1.2);
+    }
+
+    .result {
+        margin: 20px 0;
+        font-size: 18px;
+        min-height: 24px;
+    }
+
+    .scoreboard {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+        font-size: 18px;
+    }
+
+    .scoreboard div {
+        background: rgba(255,255,255,0.2);
+        padding: 10px 15px;
+        border-radius: 10px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: white;
+        color: #764ba2;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #f1f1f1;
+        transform: scale(1.05);
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✊ Rock Paper Scissors ✋</h1>
+
+    <div class="choices">
+        <div class="choice" onclick="play('rock')">✊</div>
+        <div class="choice" onclick="play('paper')">✋</div>
+        <div class="choice" onclick="play('scissors')">✌️</div>
+    </div>
+
+    <div class="result" id="result">Choose your move!</div>
+
+    <div class="scoreboard">
+        <div>You: <span id="userScore">0</span></div>
+        <div>Computer: <span id="computerScore">0</span></div>
+    </div>
+
+    <button onclick="resetGame()">Reset Game</button>
+</div>
+
+<script>
+    let userScore = 0;
+    let computerScore = 0;
+
+    function play(userChoice) {
+        const choices = ['rock', 'paper', 'scissors'];
+        const computerChoice = choices[Math.floor(Math.random() * 3)];
+        const resultText = document.getElementById("result");
+
+        if (userChoice === computerChoice) {
+            resultText.innerHTML = `It's a Draw! 🤝 (Computer chose ${computerChoice})`;
+        } 
+        else if (
+            (userChoice === 'rock' && computerChoice === 'scissors') ||
+            (userChoice === 'paper' && computerChoice === 'rock') ||
+            (userChoice === 'scissors' && computerChoice === 'paper')
+        ) {
+            userScore++;
+            document.getElementById("userScore").innerText = userScore;
+            resultText.innerHTML = `You Win! 🎉 (Computer chose ${computerChoice})`;
+        } 
+        else {
+            computerScore++;
+            document.getElementById("computerScore").innerText = computerScore;
+            resultText.innerHTML = `You Lose! 😢 (Computer chose ${computerChoice})`;
+        }
+    }
+
+    function resetGame() {
+        userScore = 0;
+        computerScore = 0;
+        document.getElementById("userScore").innerText = 0;
+        document.getElementById("computerScore").innerText = 0;
+        document.getElementById("result").innerText = "Choose your move!";
+    }
+</script>
+
+</body>
+</html>
